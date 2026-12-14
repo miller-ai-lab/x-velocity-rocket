@@ -1,0 +1,10 @@
+X Velocity Rocket（新版 X 流速火箭 · 永久免费版）安装指南
+
+支持：2026 X 新版网页 UI（x.com） + 旧版 / pro.x.com，兼容 XHunt，纯本地运行零联网。
+功能：每条推文右上角显示每小时曝光流速（🌱 常规 / 🚀 飙升 / 🔥 爆款）、悬停看收藏率与互动率、补全书签数、右侧可折叠本页流速榜。
+
+【3 步装进 Chrome / Edge（30 秒）】
+1. 解压本压缩包，得到 X-Velocity-Rocket 文件夹（放到固定位置别删）。
+2. 浏览器地址栏打开 chrome://extensions/ ，打开右上角「开发者模式」。
+3. 点左上角「加载已解压的扩展程序」，选中刚解压出来的 X-Velocity-Rocket 文件夹。
+4. 回到 x.com 页面按 Cmd+Shift+R（Windows 按 Ctrl+Shift+R）刷新即可出火箭。

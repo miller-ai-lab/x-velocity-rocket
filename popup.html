@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <title>X Velocity Rocket</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 320px;
+      background: #0d1016;
+      color: #f3f4f6;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+      padding: 15px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 11px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: linear-gradient(135deg, #fb923c 0%, #ef4444 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px;
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
+    }
+    .title { font-size: 14px; font-weight: 700; color: #fff; }
+    .sub { font-size: 11px; color: #8b949e; margin-top: 2px; }
+    .pill-free {
+      font-size: 10.5px; font-weight: 700; color: #34d399;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      padding: 2px 8px; border-radius: 9999px;
+    }
+
+    /* Live status banner */
+    .conn-box {
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 10px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .conn-ok {
+      background: rgba(16, 185, 129, 0.10);
+      border-color: rgba(52, 211, 153, 0.32);
+      color: #a7f3d0;
+    }
+    .conn-warn {
+      background: rgba(249, 115, 22, 0.14);
+      border-color: rgba(251, 146, 60, 0.42);
+      color: #fed7aa;
+    }
+    .conn-actions { display: flex; gap: 8px; margin-top: 8px; }
+    .conn-btn {
+      flex: 1; padding: 6px 8px; border-radius: 7px; border: none;
+      font-size: 11.5px; font-weight: 700; cursor: pointer;
+      background: #fb923c; color: #0d1016;
+    }
+    .conn-btn-ghost {
+      flex: 1; padding: 6px 8px; border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 11px; font-weight: 600; cursor: pointer;
+      background: rgba(255, 255, 255, 0.06); color: #e5e7eb;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 0;
+    }
+    .row + .row { border-top: 1px solid rgba(255, 255, 255, 0.06); }
+    .label { font-size: 12.5px; color: #e5e7eb; }
+    .hint { font-size: 10.5px; color: #8b949e; margin-top: 2px; }
+
+    .switch { position: relative; display: inline-block; width: 38px; height: 22px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0;
+      background: #272c38; transition: 0.2s; border-radius: 9999px;
+    }
+    .slider:before {
+      position: absolute; content: ""; height: 16px; width: 16px; left: 3px; bottom: 3px;
+      background: #fff; transition: 0.2s; border-radius: 50%;
+    }
+    input:checked + .slider { background: #fb923c; }
+    input:checked + .slider:before { transform: translateX(16px); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+    .field label { display: block; font-size: 11px; color: #9ca3af; margin-bottom: 5px; }
+    .field input {
+      width: 100%;
+      background: #141923;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 9px;
+      outline: none;
+    }
+    .field input:focus { border-color: #fb923c; }
+
+    .tiers {
+      display: flex; justify-content: space-between; gap: 6px;
+      margin-bottom: 8px; font-size: 11px;
+    }
+    .tier-chip {
+      flex: 1; text-align: center; padding: 4px 0; border-radius: 8px; font-weight: 700;
+    }
+    .t-seed { background: rgba(16,185,129,0.14); color: #34d399; }
+    .t-rocket { background: rgba(249,115,22,0.18); color: #fb923c; }
+    .t-fire { background: rgba(239,68,68,0.2); color: #f87171; }
+
+    .actions { display: flex; gap: 8px; margin-top: 10px; }
+    .btn {
+      flex: 1; padding: 7px 0; border-radius: 8px; font-size: 12px; font-weight: 600;
+      cursor: pointer; border: none; transition: opacity 0.15s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-reset { background: rgba(255,255,255,0.08); color: #d1d5db; }
+    .btn-save { background: #fb923c; color: #0d1016; }
+    .status {
+      text-align: center; font-size: 11px; color: #34d399;
+      min-height: 15px; margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <div class="logo">🚀</div>
+      <div>
+        <div class="title">X Velocity Rocket</div>
+        <div class="sub">适配 2026 X 新版 UI · 兼容 XHunt</div>
+      </div>
+    </div>
+    <span class="pill-free">永久免费</span>
+  </div>
+
+  <div class="conn-box" id="connBox">正在检测当前 X 页面状态…</div>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <div class="label">开启流速火箭徽章</div>
+        <div class="hint">每条推文右上角显示每小时曝光</div>
+      </div>
+      <label class="switch"><input type="checkbox" id="enabled" checked /><span class="slider"></span></label>
+    </div>
+    <div class="row">
+      <div>
+        <div class="label">显示推文书签数</div>
+        <div class="hint">在时间线书签图标旁补全具体数字</div>
+      </div>
+      <label class="switch"><input type="checkbox" id="showBookmarks" checked /><span class="slider"></span></label>
+    </div>
+    <div class="row">
+      <div>
+        <div class="label">右侧悬浮流速榜</div>
+        <div class="hint">可随时展开/收起，不遮挡 XHunt</div>
+      </div>
+      <label class="switch"><input type="checkbox" id="showLeaderboard" checked /><span class="slider"></span></label>
+    </div>
+    <div class="row">
+      <div>
+        <div class="label">过滤广告贴</div>
+        <div class="hint">不为商业推广贴计算流速</div>
+      </div>
+      <label class="switch"><input type="checkbox" id="hideAds" checked /><span class="slider"></span></label>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="tiers">
+      <div class="tier-chip t-seed">🌱 常规</div>
+      <div class="tier-chip t-rocket">🚀 飙升</div>
+      <div class="tier-chip t-fire">🔥 爆款</div>
+    </div>
+    <div class="grid-2">
+      <div class="field">
+        <label for="rocketThreshold">🚀 飙升阈值 (/h)</label>
+        <input type="number" id="rocketThreshold" min="100" step="100" value="1000" />
+      </div>
+      <div class="field">
+        <label for="fireThreshold">🔥 爆款阈值 (/h)</label>
+        <input type="number" id="fireThreshold" min="500" step="500" value="10000" />
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn btn-reset" id="resetBtn">恢复默认</button>
+      <button class="btn btn-save" id="saveBtn">保存设置</button>
+    </div>
+    <div class="status" id="status"></div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
