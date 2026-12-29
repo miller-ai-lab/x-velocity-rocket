@@ -20,7 +20,7 @@
 
 ## 30 秒安装（Chrome / Edge）
 
-1. 前往右侧 **[Releases](https://github.com/tuyetloanpham08-png/x-velocity-rocket/releases/latest)** 下载最新的 `.zip` 压缩包并解压（或直接 `Code -> Download ZIP`）。
+1. 前往右侧 **[Releases](https://github.com/miller-ai-lab/x-velocity-rocket/releases/latest)** 下载最新的 `.zip` 压缩包并解压（或直接 `Code -> Download ZIP`）。
 2. 在浏览器地址栏打开 `chrome://extensions/`（Edge 打开 `edge://extensions/`），打开右上角 **「开发者模式」**。
 3. 点击左上角 **「加载已解压的扩展程序」**，选中解压后的插件文件夹（包含 `manifest.json` 的那一层）。
 4. 回到 `x.com` 按 `Cmd + Shift + R`（Windows 按 `Ctrl + Shift + R`）强刷页面即可生效。
