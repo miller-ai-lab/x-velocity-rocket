@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "X Velocity Rocket (新版 X 流速火箭)",
-  "version": "1.0.0",
+  "version": "1.1.1",
   "description": "适配 2026 X 新版网页 UI 与旧版/pro.x.com：每条推文实时显示每小时曝光流速（🌱/🚀/🔥）、收藏率悬浮卡与悬浮流速榜。纯本地运行、永久免费、兼容 XHunt。",
   "permissions": [
     "storage"
