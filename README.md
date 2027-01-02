@@ -2,6 +2,8 @@
 
 适配 **2026 X 新版网页 UI（`x.com`）** 与旧版 / `pro.x.com` 的轻量级免费 Chrome / Edge 扩展：在每条推文右上角实时显示**每小时曝光流速**、**悬停收藏率卡片**与**右侧可折叠流速榜**，兼容 **XHunt**，纯本地运行、零外联追踪。
 
+> **更多 Miller 开源与 AI 影视资源**：官网与免费资料库 [miliagent.com](https://miliagent.com) · 在线导演片场与 Agent 自习室 [studio.miliagent.com](https://studio.miliagent.com) · 关注公众号 **「Mi li的AI实验室」** 回复 `TVC` / `Agent` 免费进实战群领最新完整 Skill 包 · X [@TuyetloanP81840](https://x.com/TuyetloanP81840)
+
 ---
 
 ## 核心功能
